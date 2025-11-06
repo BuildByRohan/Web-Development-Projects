@@ -1,0 +1,204 @@
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            background-color: #fffaf5; 
+            color: #10403b;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .header {
+            background-color: #1ba098;
+            color: #ffe194; 
+            font-size: 60px;
+            height: 80px;
+            font-weight: bold;
+            display: flex;
+            padding: 20px;
+        }
+        marquee {
+            font-size: 20px;
+            color: white;
+            background-color: #47c6b8; 
+        }
+        .hello h5 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 10px;
+            margin-top: 10px;
+            color: #10403b;
+        }
+        .balance {
+            background-color: #d7f7f5; 
+            width: 22%;
+            border-radius: 10px;
+            font-size: 20px;
+            color: #10403b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: auto auto;
+            padding: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .container {
+            background-color: #ffffff;
+            margin: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .desc-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            margin-top: 15px;
+            gap: 10px;
+        }
+        .desc-box input, select {
+            width: 80%;
+            font-size: 18px;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ffc7b5; /* coral border */
+            background-color: #fff6f1; /* very light coral bg */
+            color: #10403b;
+        }
+        .btn {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        button {
+            font-size: 22px;
+            width: 80%;
+            padding: 10px;
+            background-color: #ff7f50; 
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #e46a3c; 
+        }
+        .table-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        table {
+            border: 4px solid #1ba098;
+            width: 80%;
+            font-size: 18px;
+            background-color: #fffdf9;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            text-align: center;
+            padding: 8px;
+            border-bottom: 1px solid #d0ebe8;
+            color: #10403b;
+        }
+        th {
+            background-color: #1ba098;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">Smart Spender</div>
+    <marquee behavior="scroll" scrollamount="10">Track your money smartly 💸</marquee>
+    <div class="container">
+        <div class="hello"><h5>Hello Rohan !</h5></div>
+        <div class="balance">
+            <div>Current Balance:</div>
+        </div>
+        <div class="hello"><h5>Add Transaction</h5></div>
+        <div class="desc-box">
+            <select required>
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+            </select>
+            <input type="text" placeholder="  Description">
+            <select required>
+                <option value="" disabled selected hidden>Choose category</option>
+                <option value="food">Food</option>
+                <option value="travel">Travel</option>
+                <option value="shopping">Shopping</option>
+                <option value="utilities">Utilities</option>
+            </select>
+            <input type="text" placeholder="  Amount (INR)">
+            <input type="date">
+        </div>
+        <div class="btn">
+            <button>Add</button>
+        </div>
+        <div class="hello"><h5>Recent Transactions</h5></div>
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Balance</th>
+                    <th>Action</th>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let balance = 0;
+        const typeSelect = document.querySelectorAll("select")[0];
+        const descInput = document.querySelector("input[placeholder='  Description']");
+        const categorySelect = document.querySelectorAll("select")[1];
+        const amountInput = document.querySelector("input[placeholder='  Amount (INR)']");
+        const dateInput = document.querySelector("input[type='date']");
+        const addButton = document.querySelector("button");
+        const table = document.querySelector("table");
+        const balanceBox = document.querySelector(".balance div");
+
+        addButton.addEventListener("click", function () {
+            const type = typeSelect.value;
+            const desc = descInput.value.trim();
+            const category = categorySelect.value;
+            const amount = parseFloat(amountInput.value);
+            const date = dateInput.value;
+
+            if (!type || !desc || !category || !amount || !date) {
+                alert("Please fill in all fields correctly.");
+                return;
+            }
+
+            if (type === "Income") {
+                balance += amount;
+            } else if (type === "Expense") {
+                balance -= amount;
+            }
+
+            balanceBox.textContent = `Current Balance: ₹${balance.toFixed(2)}`;
+
+            const newRow = document.createElement("tr");
+            newRow.innerHTML = `
+                <td>${date}</td>
+                <td>${desc} (${category})</td>
+                <td>${type === "Expense" ? "-" : "+"}₹${amount.toFixed(2)}</td>
+                <td>₹${balance.toFixed(2)}</td>
+                <td><button>Delete</button></td>
+            `;
+            table.appendChild(newRow);
+
+            typeSelect.selectedIndex = 0;
+            descInput.value = "";
+            categorySelect.selectedIndex = 0;
+            amountInput.value = "";
+            dateInput.value = "";
+        });
+    </script>
+</body>
+</html>
