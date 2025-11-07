@@ -153,22 +153,22 @@
     </div>
 
     <script>
-        let balance = 0;
-        const typeSelect = document.querySelectorAll("select")[0];
-        const descInput = document.querySelector("input[placeholder='  Description']");
-        const categorySelect = document.querySelectorAll("select")[1];
-        const amountInput = document.querySelector("input[placeholder='  Amount (INR)']");
-        const dateInput = document.querySelector("input[type='date']");
-        const addButton = document.querySelector("button");
-        const table = document.querySelector("table");
-        const balanceBox = document.querySelector(".balance div");
+        let balance=0;
+        const typeSelect=document.querySelectorAll("select")[0];
+        const descInput=document.querySelector("input[placeholder='  Description']");
+        const categorySelect=document.querySelectorAll("select")[1];
+        const amountInput=document.querySelector("input[placeholder='  Amount (INR)']");
+        const dateInput=document.querySelector("input[type='date']");
+        const addButton=document.querySelector("button");
+        const table=document.querySelector("table");
+        const balanceBox=document.querySelector(".balance div");
 
         addButton.addEventListener("click", function () {
-            const type = typeSelect.value;
-            const desc = descInput.value.trim();
-            const category = categorySelect.value;
-            const amount = parseFloat(amountInput.value);
-            const date = dateInput.value;
+            const type=typeSelect.value;
+            const desc=descInput.value.trim();
+            const category=categorySelect.value;
+            const amount=parseFloat(amountInput.value);
+            const date=dateInput.value;
 
             if (!type || !desc || !category || !amount || !date) {
                 alert("Please fill in all fields correctly.");
